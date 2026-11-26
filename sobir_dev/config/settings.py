@@ -37,9 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'crispy_forms',
-    'ckeditor',
-   'ckeditor_uploader',
+    'django_ckeditor_5',
     'crispy_bootstrap5',
     'accounts',
     'pages', 
@@ -169,16 +167,20 @@ MEDIA_ROOT = str(BASE_DIR.joinpath('media'))
 
 # CKEDITOR CONFIGS
 
-CKEDITOR_CONFIGS = {
-    'default' : {
-        'toolbar': 'Full',
+CKEDITOR_5_CONFIGS = {
+    'default': {
+        'toolbar': [
+            'heading',
+            '|',
+            'bold',
+            'italic',
+            'link',
+            'bulletedList',
+            'numberedList',
+            'blockQuote',
+            'imageUpload',
+            'undo',
+            'redo',
+        ],
     },
 }
-
-
-CKEDITOR_UPLOAD_PATH = 'uploads/'
-CKEDITOR_RESTRICT_BY_USER = True
-
-
-
-

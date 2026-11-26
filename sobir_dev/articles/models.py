@@ -1,13 +1,13 @@
 from django.contrib.auth import get_user_model
 from django.db import models
 from django.urls import reverse
-from ckeditor.fields import RichTextField
+from django_ckeditor_5.fields import CKEditor5Field
 
 
 class Article(models.Model):
     title = models.CharField(max_length=255)
     summary = models.CharField(max_length=200, blank=True)
-    body = RichTextField()
+    body = CKEditor5Field(config_name='default')
     photo = models.ImageField(upload_to='images/', blank=True)
     date = models.DateTimeField(auto_now_add = True)
     author = models.ForeignKey(
